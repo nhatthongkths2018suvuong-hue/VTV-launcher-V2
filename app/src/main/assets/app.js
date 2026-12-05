@@ -305,16 +305,20 @@
   }, false);
 
   // Lấy tên kênh thật cho các link không đặt tên (lần lượt, chạy nền)
+  var chanGen = 0; // tăng mỗi lần nạp lại danh sách kênh; vòng lấy tên của danh sách cũ tự dừng
   function resolveNames() {
     var q = [];
+    var gen = chanGen;
     for (var i = 0; i < channels.length; i++) if (channels[i].autoName) q.push(i);
     var fails = 0; // API lỗi liên tiếp 3 lần thì dừng, đỡ gọi vô ích cả chục kênh
     (function step() {
+      if (gen !== chanGen) return;
       if (!q.length) return;
       if (playing) { setTimeout(step, 2000); return; }
       var i = q.shift();
       var ch = channels[i];
       fetchSources(ch.vtvgoId, function (err, data) {
+        if (gen !== chanGen) return;
         if (err) { if (++fails >= 3) return; } else { fails = 0; }
         if (!err && data && data.name) {
           ch.name = data.name;
@@ -1015,6 +1019,37 @@
   $('bNext').addEventListener('click', function () { if (playing) zap(1); }, false);
   $('bList').addEventListener('click', function () { if (playing) stop(); }, false);
 
+  function showChanError(why) {
+    pageEls = [];
+    shownPage = -1;
+    chanRow.innerHTML = '<div class="err">Không đọc được danh sách kênh.<br>' +
+      channelPath() + '<br>' + (why || '') + '</div>';
+  }
+
+  // Bấm Home: nạp lại channels.txt, làm mới màu ô kênh, con trỏ về ô ứng dụng nhanh đầu tiên
+  function reloadChannels() {
+    loadChannels(function (list, why) {
+      chanGen++;
+      channels = list;
+      tileHues = [];
+      tileColors = [];
+      sel = 0;
+      qSel = 0;
+      topSel = 0;
+      shownPage = -1;
+      pageEls = [];
+      zone = 'quick';
+      if (!list.length) {
+        showChanError(why);
+        updateSel();
+        return;
+      }
+      render();
+      updateSel();
+      resolveNames();
+    });
+  }
+
   window.nativeBack = function () {
     if (!playing && now() - lastBackAt < 800) return;
     goBack();
@@ -1026,7 +1061,15 @@
   };
   window.nativeZap = function (d) { if (playing) zap(d); };
   // Bấm Home: đang xem kênh thì về màn hình chọn kênh (không tự phát kênh nào)
-  window.nativeHome = function () { closeSources(); numBuf = ''; showNum('', 0); if (playing) stop(); refreshWall(); reshuffleColors(); };
+  // Đồng thời: đọc lại channels.txt trong máy và đưa con trỏ về ô ứng dụng nhanh đầu tiên
+  window.nativeHome = function () {
+    closeSources();
+    numBuf = '';
+    showNum('', 0);
+    if (playing) stop();
+    refreshWall();
+    reloadChannels();
+  };
   // Quay lại từ màn hình khác (Cài đặt, danh sách ứng dụng...): cập nhật ô ứng dụng nhanh
   window.nativeRefresh = function () {
     closeSources();
@@ -1051,8 +1094,7 @@
     if (!list.length) {
       zone = 'top';
       updateSel();
-      chanRow.innerHTML = '<div class="err">Không đọc được danh sách kênh.<br>' +
-        channelPath() + '<br>' + (why || '') + '</div>';
+      showChanError(why);
       return;
     }
     render();
