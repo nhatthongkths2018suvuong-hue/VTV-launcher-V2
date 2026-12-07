@@ -1,14 +1,4 @@
 #quality=1080
-VTV Vui vẻ|https://vtvgo.vn/channel/vtvgo-vui-ve
-VTV Phim truyện|https://vtvgo.vn/channel/vtvgo-phim-truyen
-VTV Game show|https://vtvgo.vn/channel/vtvgo-game-show
-VTV Ca nhạc|https://vtvgo.vn/channel/vtvgo-ca-nhac
-VTV Du lịch|https://vtvgo.vn/channel/vtvgo-du-lich-trai-nghiem-kham-pha
-VTV Thiếu nhi|https://vtvgo.vn/channel/vtvgo-thieu-nhi
-VTV Sức khỏe|https://vtvgo.vn/channel/vtvgo-suc-khoe
-VTV Phim tài liệu|https://vtvgo.vn/channel/vtvgo-phim-tai-lieu
-ANTV|https://vtvgo.vn/channel/truyen-hinh-cong-an-nhan-dan
-QPVN|https://vtvgo.vn/channel/truyen-hinh-quoc-phong-viet-nam
 VTV1|https://vtvgo.vn/channel/vtv1
 VTV2|https://vtvgo.vn/channel/vtv2
 VTV3|https://vtvgo.vn/channel/vtv3
@@ -19,9 +9,19 @@ VTV7|https://vtvgo.vn/channel/vtv7
 VTV8|https://vtvgo.vn/channel/vtv8
 VTV9|https://vtvgo.vn/channel/vtv9
 VTV10|https://vtvgo.vn/channel/vtv10
-Viet Nam Today|https://vtvgo.vn/channel/vietnam-today
+Việt Nam Today|https://vtvgo.vn/channel/vietnam-today
 VTV5 Tây Nam Bộ|https://vtvgo.vn/channel/vtv5-tay-nam-bo
 VTV5 Tây Nguyên|https://vtvgo.vn/channel/vtv5-tay-nguyen
+VTV Vui vẻ|https://vtvgo.vn/channel/vtvgo-vui-ve
+VTV Phim truyện|https://vtvgo.vn/channel/vtvgo-phim-truyen
+VTV Phim tài liệu|https://vtvgo.vn/channel/vtvgo-phim-tai-lieu
+VTV Ca nhạc|https://vtvgo.vn/channel/vtvgo-ca-nhac
+VTV Game show|https://vtvgo.vn/channel/vtvgo-game-show
+VTV Du lịch|https://vtvgo.vn/channel/vtvgo-du-lich-trai-nghiem-kham-pha
+VTV Sức khỏe|https://vtvgo.vn/channel/vtvgo-suc-khoe
+VTV Thiếu nhi|https://vtvgo.vn/channel/vtvgo-thieu-nhi
+ANTV|https://vtvgo.vn/channel/truyen-hinh-cong-an-nhan-dan
+QPVN|https://vtvgo.vn/channel/truyen-hinh-quoc-phong-viet-nam
 Hà Nội 1|https://vtvgo.vn/channel/truyen-hinh-ha-noi-1
 Hà Nội 2|https://vtvgo.vn/channel/truyen-hinh-ha-noi-2
 Hưng Yên|https://vtvgo.vn/channel/truyen-hinh-hung-yen
@@ -58,3 +58,6 @@ Quảng Trị|https://vtvgo.vn/channel/truyen-hinh-quang-tri
 Lào Cai|https://vtvgo.vn/channel/truyen-hinh-lao-cai
 Cao Bằng|https://vtvgo.vn/channel/truyen-hinh-cao-bang
 Hà Tĩnh|https://vtvgo.vn/channel/truyen-hinh-ha-tinh
+VIP|
+https://ec01-pop1-hlc.tv360.vn/bpk-token/jop2mbzyawkqplmhbfzevh5ga5fz7jqh/bpk-tv/379/output/379-audio_208000_eng_iv_5=206000-video_iv_5=5256400-898191024.ts
+
